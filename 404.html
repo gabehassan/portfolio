@@ -5,26 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Not found | Gabe Hassan</title>
     <meta name="robots" content="noindex">
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
-    <meta name="theme-color" content="#faf6f2">
-    <link rel="preload" href="/assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/src/css/pages.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/mark/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/mark/favicon-32.png">
+    <meta name="theme-color" content="#ffffff">
     <style>
-      .lost{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,5vw,48px);align-items:start;margin-top:clamp(20px,8vh,80px)}
-      .lost .pol{background:#fff;padding:5px 5px 26px;width:150px;transform:rotate(3deg);box-shadow:0 4px 12px rgba(42,31,26,.18);position:relative}
-      .lost .pol div{aspect-ratio:1;background:linear-gradient(135deg,#efe6da,#e3d6c5)}
-      .lost .pol figcaption{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-family:var(--display);font-style:italic;font-size:13px;color:var(--ink-3)}
-      @media (max-width:540px){.lost{grid-template-columns:1fr}.lost .pol{width:120px}}
+      html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+      svg{display:block;width:100vw;height:100dvh}
+      text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;fill:#000}
+      a{fill:#000;text-decoration:underline}
+      a:focus-visible{outline:1px solid #000}
+      noscript p{position:fixed;left:15px;top:15px;margin:0;font:12px/1.5 Arial,Helvetica,sans-serif}
     </style>
 </head>
-<body style="--accent:#8ba89a">
-    <main class="lost">
-      <div>
-        <h1>Nothing here</h1>
-        <p class="lede">That page doesn't exist, or it moved. Everything on this site is linked from the <a href="/">homepage</a>.</p>
-        <p style="margin-top:1.4em"><a href="/justmonitors">JustMonitors</a> · <a href="/watchlist-match">Watchlist Match</a> · <a href="/photo-booth">Event Photo Booth</a> · <a href="/squarespace-checkout">Squarespace Checkout Client</a></p>
-      </div>
-      <figure class="pol" aria-hidden="true"><div></div><figcaption>not pictured</figcaption></figure>
-    </main>
+<body>
+    <svg id="s" aria-labelledby="t">
+      <path id="edge" fill="none"/>
+      <text id="t"><textPath id="tp" href="#edge" lengthAdjust="spacing">NOTHING HERE. THAT PAGE DOESN'T EXIST, OR IT MOVED. GO <a href="/">HOME</a>, OR SEE <a href="/justmonitors">JUSTMONITORS</a>, <a href="/watchlist-match">WATCHLIST MATCH</a>, THE <a href="/photo-booth">PHOTO BOOTH</a> &amp; THE <a href="/squarespace-checkout">SQUARESPACE CHECKOUT CLIENT</a>.</textPath></text>
+    </svg>
+    <noscript><p>Nothing here. That page doesn't exist, or it moved. Go <a href="/">home</a>.</p></noscript>
+    <script data-cfasync="false">
+      // One sentence runs once around the window. The type size is whatever makes it close the loop.
+      (function () {
+        var svg = document.getElementById('s'), path = document.getElementById('edge');
+        var text = document.getElementById('t'), tp = document.getElementById('tp');
+        var chars = tp.textContent.length;
+        function lay() {
+          var w = window.innerWidth, h = window.innerHeight;
+          var fs = Math.max(13, Math.min(72, (2 * (w + h)) / (chars * 0.78)));
+          var i = fs * 1.3, r = fs * 1.2;
+          svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+          path.setAttribute('d', 'M' + (i + r) + ' ' + i + 'H' + (w - i - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (w - i) + ' ' + (i + r) +
+            'V' + (h - i - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (w - i - r) + ' ' + (h - i) + 'H' + (i + r) +
+            'A' + r + ' ' + r + ' 0 0 1 ' + i + ' ' + (h - i - r) + 'V' + (i + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (i + r) + ' ' + i);
+          text.setAttribute('font-size', fs);
+          tp.setAttribute('textLength', path.getTotalLength() - fs * 1.2);
+        }
+        lay();
+        window.addEventListener('resize', lay);
+      })();
+    </script>
 </body>
 </html>
