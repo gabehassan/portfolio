@@ -32,6 +32,7 @@
     <link rel="canonical" href="https://gabehassan.com/">
     <link rel="me" href="https://github.com/gabehassan">
     <link rel="me" href="https://www.linkedin.com/in/gabehassan">
+    <link rel="me" href="https://letterboxd.com/pop01/">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/assets/mark/favicon.svg">
@@ -50,24 +51,37 @@
       .mark{display:block;width:28px;height:28px}
       .mark svg{display:block;width:100%;height:100%;fill:#fff;stroke:#000;stroke-width:2.5;stroke-linejoin:miter}
       .mark:hover svg{fill:#000}
-      main{margin:2px 0 0 70px;max-width:620px}
+      main{margin:74px 0 0 70px;max-width:620px}
       h1,p{font:inherit;margin:0}
       .intro{margin:0 0 3em}
       .intro h1,.intro p{display:inline}
-      dl{margin:0 0 3em;display:grid;grid-template-columns:150px 1fr;row-gap:.5em}
+      dl{margin:0 0 3em;display:grid;grid-template-columns:150px 1fr;row-gap:.5em;position:relative}
+      .peek{display:none}
+      @media (hover:hover) and (min-width:1000px){
+        dt a:hover .peek,dt a:focus-visible .peek{display:block;position:absolute;left:640px;top:0;width:240px;height:auto}
+      }
       dt,dd{margin:0}
       dd,.live{color:#6b6b6b}
       ul{list-style:none;margin:0 0 3em;padding:0}
-      li{margin:0 0 .5em}
+      li{margin:0 0 .5em;position:relative}
+      .side{position:absolute;left:150px;white-space:nowrap}
+      .me{position:absolute;left:calc(max(15px,env(safe-area-inset-left,0px)) + 70px);top:max(15px,env(safe-area-inset-top,0px));display:block;height:84px;aspect-ratio:400/370}
+      .me img{display:block;width:100%;height:100%}
+      .me img+img{position:absolute;left:0;top:0;object-fit:cover;opacity:0;transition:opacity .15s}
+      .me:hover img+img{opacity:1}
       @media (max-width:600px){
         body{font-size:13px}
-        main{margin:22px 0 0}
+        .me{left:calc(max(15px,env(safe-area-inset-left,0px)) + 40px);height:64px}
+        .side{position:static;margin-left:1em}
+        li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        main{margin:54px 0 0}
         .intro,dl,ul{margin-bottom:2.2em}
         dl{grid-template-columns:1fr;row-gap:0}
         dd{margin-bottom:.7em}
       }
       /* Shorter screens close up the gaps in steps, so the page still fits without scrolling */
       @media (max-width:600px) and (max-height:720px){
+        .me{height:40px}
         main{margin-top:14px}
         .intro,dl,ul{margin-bottom:1.6em}
         dd{margin-bottom:.5em}
@@ -82,9 +96,12 @@
       }
       /* A phone on its side: contact links go on one line */
       @media (min-width:601px) and (max-height:440px){
+        .me{height:40px}
+        main{margin-top:22px}
         .intro,dl,ul{margin-bottom:1.5em}
         ul{display:flex;gap:1.5em}
         li{margin:0}
+        .side{position:static;margin-left:1em}
       }
     </style>
 
@@ -118,7 +135,7 @@
           },
           "description": "Gabe Hassan (Gabriel Hassan) is a University of Michigan computer science student and founder of JustMonitors, building web tools in JavaScript and Go.",
           "dateCreated": "2025-08-02",
-          "dateModified": "2026-11-14",
+          "dateModified": "2026-12-20",
           "inLanguage": "en-US",
           "primaryImageOfPage": {
             "@id": "https://gabehassan.com/#headshot"
@@ -176,7 +193,8 @@
           },
           "sameAs": [
             "https://github.com/gabehassan",
-            "https://www.linkedin.com/in/gabehassan"
+            "https://www.linkedin.com/in/gabehassan",
+            "https://letterboxd.com/pop01/"
           ],
           "knowsAbout": [
             "Software Engineering",
@@ -241,6 +259,7 @@
     <a class="mark" href="/" aria-label="Gabe Hassan, home">
       <svg viewBox="-54 -53 108 104" aria-hidden="true"><path d="M-12.0 -50.0 L12.0 -50.0 L12.0 -16.5 L43.8 -26.9 L51.3 -4.0 L19.4 6.3 L39.1 33.4 L19.7 47.5 L0.0 20.4 L-19.7 47.5 L-39.1 33.4 L-19.4 6.3 L-51.3 -4.0 L-43.8 -26.9 L-12.0 -16.5Z"/></svg>
     </a>
+    <span class="me"><img src="/assets/photos/gabe-hassan-dog-filter-double.webp" width="400" height="370" alt="Gabe Hassan, twice, with a dalmatian filter" decoding="async"><img src="/assets/photos/gabe-hassan-green-shirt.webp" width="400" height="370" alt="Gabe Hassan" decoding="async"></span>
     <main>
       <div class="intro"><h1>Gabe Hassan</h1> <p>studies computer science at the <a href="https://umich.edu">University of Michigan</a>.</p></div>
 
@@ -249,11 +268,11 @@
         <dd>Paid Discord alerts for sneaker resellers. 80 monthly users, 6 paying groups</dd>
         <dt>Resale</dt>
         <dd>$100,000+ sold on StockX, GOAT, and Grailed since 2017</dd>
-        <dt><a href="/watchlist-match">Watchlist Match</a></dt>
+        <dt><a href="/watchlist-match">Watchlist Match<img class="peek" src="/assets/peek/watchlist-match.webp" width="480" height="360" alt="" loading="lazy"></a></dt>
         <dd>Finds the films everyone in a Letterboxd group wants to watch</dd>
         <dt><a href="/photo-booth">Photo booth</a></dt>
         <dd>Guests shoot on their phones, photos land on the projector wall</dd>
-        <dt><a href="/squarespace-checkout">Squarespace checkout</a></dt>
+        <dt><a href="/squarespace-checkout">Squarespace checkout<img class="peek" src="/assets/peek/squarespace-checkout.webp" width="480" height="360" alt="" loading="lazy"></a></dt>
         <dd>A headless client that completes an order in 2 to 5 seconds</dd>
         <dt>Resy, OpenTable</dt>
         <dd>Go clients that book a table in 200ms</dd>
@@ -261,35 +280,55 @@
 
       <ul>
         <li><!--email_off--><a href="mailto:me@gabehassan.com">Email</a><!--/email_off--></li>
-        <li><a href="https://github.com/gabehassan">GitHub</a></li>
+        <li><a href="https://github.com/gabehassan">GitHub</a><span class="live side" id="lp" hidden></span></li>
         <li><a href="https://www.linkedin.com/in/gabehassan">LinkedIn</a></li>
+        <li><a href="https://letterboxd.com/pop01/">Letterboxd</a><span class="live side" id="lw" hidden>Last watched <a></a><span></span></span></li>
         <li><a href="/resume.pdf">Resume</a></li>
       </ul>
 
-      <p class="live">Ann Arbor, MI<span id="np"></span></p>
+      <p class="live">Ann Arbor, MI<span id="tm"></span><span id="np"></span></p>
     </main>
 
-    <!-- One line of Last.fm, refreshed while the tab is visible -->
+    <!-- Discord status and the last film on Letterboxd, from functions/api/now.js, refreshed while the tab is visible -->
     <script data-cfasync="false">
       (function () {
-        var el = document.getElementById('np'), busy = false;
+        var el = document.getElementById('np'), lw = document.getElementById('lw'), lp = document.getElementById('lp'), push, busy = false;
+        // "Last pushed 9m ago". Hidden once it's more than two weeks old.
+        function ago() {
+          var m = push ? Math.floor((Date.now() - Date.parse(push.at)) / 60000) : NaN;
+          lp.hidden = !(m < 20160);
+          if (lp.hidden) return;
+          var t = m < 1 ? 'just now' : (m < 60 ? m + 'm' : m < 1440 ? Math.floor(m / 60) + 'h' : m < 10080 ? Math.floor(m / 1440) + 'd' : Math.floor(m / 10080) + 'w') + ' ago';
+          lp.textContent = 'Last pushed ' + (push.repo ? 'to ' + push.repo + ', ' : '') + t;
+        }
         function load() {
           if (busy || document.hidden) return;
           busy = true;
-          fetch('https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=coldpolaris&api_key=f4d0005229540c63b661072864d3994d&format=json&limit=1', { cache: 'no-store' })
+          fetch('/api/now', { cache: 'no-store' })
             .then(function (r) { return r.json(); })
             .then(function (d) {
-              var t = d.recenttracks.track[0];
-              if (!t) return;
-              var now = t['@attr'] && t['@attr'].nowplaying;
-              el.textContent = (now ? '. Listening to ' : '. Last played ') + t.artist['#text'] + ', ' + t.name;
+              el.textContent = d.line;
+              push = d.push;
+              ago();
+              var f = d.film;
+              lw.hidden = !f;
+              if (!f) return;
+              lw.firstElementChild.href = f.url;
+              lw.firstElementChild.textContent = f.title;
+              lw.lastElementChild.textContent = f.stars ? ' ' + f.stars : '';
             })
             .catch(function () {})
             .then(function () { busy = false; });
         }
         load();
-        setInterval(load, 5000);
+        setInterval(load, 15000);
         document.addEventListener('visibilitychange', load);
+
+        // The time in Ann Arbor, whatever the visitor's own time zone
+        var tm = document.getElementById('tm'), fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Detroit', hour: 'numeric', minute: '2-digit' });
+        function tick() { tm.textContent = ', ' + fmt.format(new Date()).replace(/\s/g, ''); ago(); }
+        tick();
+        setInterval(tick, 5000);
       })();
     </script>
 </body>

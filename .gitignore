@@ -93,3 +93,6 @@ media/
 
 # Local dev server state (npm run dev)
 .wrangler/
+
+# Local secrets for wrangler (Spotify)
+.dev.vars
