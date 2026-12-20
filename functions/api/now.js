@@ -86,6 +86,6 @@ export async function onRequestGet({ env }) {
   // Playing right now on Spotify, then whatever Discord shows
   const text = music || discord;
   return new Response(JSON.stringify({ line: text, film: watched, push }), {
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=10' }
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=10', 'X-Robots-Tag': 'noindex' }
   });
 }
